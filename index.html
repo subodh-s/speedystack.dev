@@ -1,124 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SpeedyStack - Smart Tools for Everyday Productivity</title>
-  <meta name="description" content="SpeedyStack - Your home for smart Chrome extensions, web utilities, and resume builders.">
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeedyStack: Chrome extensions and data engineering tools</title>
+<meta name="description" content="Speed Dialer, MyIP QuickView, Dedup Tabs and WordSpark: free Chrome extensions by Subodh Shetty, plus browser-only tools for data engineers.">
+<link rel="canonical" href="https://speedystack.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpeedyStack">
+<meta property="og:title" content="SpeedyStack: Chrome extensions and data engineering tools">
+<meta property="og:description" content="Speed Dialer, MyIP QuickView, Dedup Tabs and WordSpark: free Chrome extensions by Subodh Shetty, plus browser-only tools for data engineers.">
+<meta property="og:url" content="https://speedystack.dev/">
+<meta property="og:image" content="https://speedystack.dev/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
-
-  <nav class="navbar">
-    <div class="logo">
-      <a href="https://speedystack.dev" class="logo-link" style="text-decoration:none;color:inherit;display:flex;align-items:center;">
-        <span class="logo-icon">⚡</span>
-        <span class="logo-text">SpeedyStack</span>
-      </a>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#pinned">Tools</a></li>
-      <li><a id="contact-link" href="#">Contact</a></li>
-    </ul>
-  </nav>
-
-  <header class="hero">
-    <div class="hero-content">
-      <span class="hero-icon">⚡</span>
-      <h1>SpeedyStack —<br>Tools That Just <span class="highlight">Work</span></h1>
-      <p class="hero-subtitle">A collection of simple Chrome extensions and web apps built to make your life easier.</p>
-      <a href="#pinned" class="cta-button">Explore Tools</a>
-    </div>
-  </header>
-
-  <section class="pinned" id="pinned">
-    <h2 class="section-title"><span style="vertical-align:middle;margin-right:0.4em;">📌</span>Pinned</h2>
-    <div class="tool-grid">
-      <div class="tool-card">
-        <span class="badge badge-chrome">Chrome Extension</span>
-        <div class="tool-icon" style="background:#d3cbde30;"><img src="speed-dialer.png" alt="Speed Dialer"></div>
-        <div class="tool-info">
-          <div class="tool-name"><a href="https://speedystack.dev/speeddialer/" target="_blank" rel="noopener noreferrer">Speed Dialer</a></div>
-          <div class="tool-desc">Quickly access your favorite sites</div>
-        </div>
-      </div>
-      <div class="tool-card">
-        <span class="badge badge-chrome">Chrome Extension</span>
-        <div class="tool-icon" style="background:#d3cbde30;"><img src="myip-quickview.png" alt="MyIP QuickView"></div>
-        <div class="tool-info">
-          <div class="tool-name"><a href="https://speedystack.dev/myipquickview/" target="_blank" rel="noopener noreferrer">MyIP QuickView</a></div>
-          <div class="tool-desc">Instantly view your IP address</div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>SpeedyStack</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/extensions/">Extensions</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Tools I build for my own browser, shared with yours</h1>
+      <p class="lede">Chrome extensions and data engineering tools that run on your machine.</p>
+      <div class="actions">
+        <a class="btn" href="#extensions">See the extensions</a>
+        <a class="btn ghost" href="/tools/">Tools</a>
       </div>
     </div>
-  </section>
-
-  <section class="categories">
-    <h2 class="section-title">Chrome Extensions</h2>
-    <div class="tool-grid">
-      <div class="tool-card">
-        <div class="tool-icon" style="background:#d3cbde30;"><img src="myip-quickview.png" alt="MyIP QuickView"></div>
-        <div class="tool-info">
-          <div class="tool-name"><a href="https://speedystack.dev/myipquickview/" target="_blank" rel="noopener noreferrer">MyIP QuickView</a></div>
-          <div class="tool-desc">Instantly view your IP address</div>
-          <div class="tool-rating">
-            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star inactive">★</span>
-          </div>
-          <blockquote class="testimonial">“Super handy for remote work!”</blockquote>
-          <a href="https://chromewebstore.google.com/detail/myip-quickview/jkffbdkhnjnllcjdnglfghgegldfbopb" class="get-extension-btn" target="_blank" rel="noopener noreferrer" aria-label="Get MyIP QuickView from Chrome Web Store">
-            <span class="chrome-logo-svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:0.5em;">
-              <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#fff"/><path d="M16 6a10 10 0 0 1 8.66 15.01l-4.99-8.65A2 2 0 0 0 18 11h-6.5A10 10 0 0 1 16 6z" fill="#EA4335"/><path d="M25.66 21A10 10 0 0 1 8.5 11H18a2 2 0 0 1 1.73 1l4.99 8.65A2 2 0 0 1 25.66 21z" fill="#FBBC05"/><path d="M16 26a10 10 0 0 1-8.66-15.01l4.99 8.65A2 2 0 0 0 14 21h6.5A10 10 0 0 1 16 26z" fill="#34A853"/></svg>
-            </span>
-            Get Extension
-          </a>
-        </div>
-      </div>
-      <div class="tool-card">
-        <div class="tool-icon" style="background:#d3cbde30;"><img src="speed-dialer.png" alt="Speed Dialer"></div>
-        <div class="tool-info">
-          <div class="tool-name"><a href="https://speedystack.dev/speeddialer/" target="_blank" rel="noopener noreferrer">Speed Dialer</a></div>
-          <div class="tool-desc">Quickly access your favorite sites</div>
-          <div class="tool-rating">
-            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star inactive">★</span>
-          </div>
-          <blockquote class="testimonial">“A must-have for productivity!”</blockquote>
-          <a href="https://chromewebstore.google.com/detail/speeddialer/mcgjkjgfkokfcbfepdjgichdlkdiaphi" class="get-extension-btn" target="_blank" rel="noopener noreferrer" aria-label="Get Speed Dialer from Chrome Web Store">
-            <span class="chrome-logo-svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:0.5em;">
-              <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#fff"/><path d="M16 6a10 10 0 0 1 8.66 15.01l-4.99-8.65A2 2 0 0 0 18 11h-6.5A10 10 0 0 1 16 6z" fill="#EA4335"/><path d="M25.66 21A10 10 0 0 1 8.5 11H18a2 2 0 0 1 1.73 1l4.99 8.65A2 2 0 0 1 25.66 21z" fill="#FBBC05"/><path d="M16 26a10 10 0 0 1-8.66-15.01l4.99 8.65A2 2 0 0 0 14 21h6.5A10 10 0 0 1 16 26z" fill="#34A853"/></svg>
-            </span>
-            Get Extension
-          </a>
-        </div>
+    <div class="toolbar-art" aria-hidden="true">
+      <div class="toolbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">speedystack.dev</span><img src="/assets/icons/speed-dialer.png" alt="" width="28" height="28"><img src="/assets/icons/myip-quickview.png" alt="" width="28" height="28"><img src="/assets/icons/dedup-tabs.png" alt="" width="28" height="28"><img src="/assets/icons/wordspark.png" alt="" width="28" height="28"></div>
+      <div class="popup">
+        <p class="label">Public IP</p>
+        <p class="value">203.0.113.42</p>
+        <p class="label">Private IP</p>
+        <p class="value">192.168.1.24</p>
+        <div class="bar"></div><div class="bar" style="width:60%"></div>
       </div>
     </div>
-    <!--
-    <h2 class="section-title">Web Apps</h2>
-    <div class="tool-grid">
-      <div class="tool-card">
-        <div class="tool-icon" style="background:#ffe066;"><svg width="32" height="32" fill="#222b3a" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="7" y="7" width="10" height="2" fill="#fff"/><rect x="7" y="11" width="10" height="2" fill="#fff"/></svg></div>
-        <div class="tool-info">
-          <div class="tool-name">ATS-Friendly Resume Builder</div>
-          <div class="tool-desc">Lorem ipsum dolor sit amet</div>
-        </div>
-      </div>
+  </div>
+</section>
+
+<section class="band alt" id="extensions" aria-labelledby="ext-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="ext-title">Chrome extensions</h2>
+      <p class="muted">Free, no account, no ads.</p>
     </div>
-  -->
-  </section>
+    <div class="cards">
+      <article class="card">
+        <img src="/assets/icons/speed-dialer.png" alt="" width="48" height="48" loading="lazy">
+        <h3><a href="/extensions/speed-dialer/">Speed Dialer</a></h3>
+        <p class="pitch">Your most-used sites, one click away.</p>
+        <p>Save pages into folders, find them with instant search and open your dashboard with Alt+S. Sites sync through your Chrome account.</p>
+        <div class="actions">
+          <a class="btn" href="https://chromewebstore.google.com/detail/speeddialer/mcgjkjgfkokfcbfepdjgichdlkdiaphi" aria-label="Add Speed Dialer to Chrome">Add to Chrome</a>
+          <a class="btn ghost" href="/extensions/speed-dialer/" aria-label="Speed Dialer details">Details</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="/assets/icons/myip-quickview.png" alt="" width="48" height="48" loading="lazy">
+        <h3><a href="/extensions/myip-quickview/">MyIP QuickView</a></h3>
+        <p class="pitch">Your IP address and location, from the toolbar.</p>
+        <p>One click shows your public and private IP with your approximate city and country. Handy for checking a VPN or a network problem.</p>
+        <div class="actions">
+          <a class="btn" href="https://chromewebstore.google.com/detail/myip-quickview/jkffbdkhnjnllcjdnglfghgegldfbopb" aria-label="Add MyIP QuickView to Chrome">Add to Chrome</a>
+          <a class="btn ghost" href="/extensions/myip-quickview/" aria-label="MyIP QuickView details">Details</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="/assets/icons/dedup-tabs.png" alt="" width="48" height="48" loading="lazy">
+        <h3><a href="/extensions/dedup-tabs/">Dedup Tabs</a></h3>
+        <p class="pitch">Stops duplicate tabs before they pile up.</p>
+        <p>When you open a page you already have open, it closes the new tab and takes you to the one you had, with Undo.</p>
+        <div class="actions">
+          <a class="btn" href="https://chromewebstore.google.com/detail/dedup-tabs/mfjfokkpehmplckpeolknjijikneipje" aria-label="Add Dedup Tabs to Chrome">Add to Chrome</a>
+          <a class="btn ghost" href="/extensions/dedup-tabs/" aria-label="Dedup Tabs details">Details</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="/assets/icons/wordspark.png" alt="" width="48" height="48" loading="lazy">
+        <h3><a href="/extensions/wordspark/">WordSpark</a></h3>
+        <p class="pitch">One new English word, phrase or idiom a day.</p>
+        <p>Each card has a meaning, an example and audio. Save words from any page with a right-click and test yourself with short quizzes.</p>
+        <div class="actions">
+          <a class="btn" href="https://chromewebstore.google.com/detail/wordspark-%E2%80%93-vocabulary-bu/gbfjjafnddbcbclfhjhfljgdloddmbnh" aria-label="Add WordSpark to Chrome">Add to Chrome</a>
+          <a class="btn ghost" href="/extensions/wordspark/" aria-label="WordSpark details">Details</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p>© 2025 SpeedyStack.dev</p>
-  </footer>
+<section class="band" aria-labelledby="tools-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="tools-title">Tools for data engineers</h2>
+      <p class="lede">Small calculators and checkers for Kafka and Flink work, running entirely in your browser.</p>
+      <a class="btn ghost" href="/tools/">See the tools</a>
+    </div>
+    <div class="panel">
+      <span class="tag">Coming soon</span>
+      <h3>Kafka sizing calculator</h3>
+      <p class="muted" style="margin:0">Work out partitions, brokers and storage from your message rate, message size and retention.</p>
+    </div>
+  </div>
+</section>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      var user = 'hello';
-      var domain = 'speedystack.dev';
-      var link = document.getElementById('contact-link');
-      link.href = 'mailto:' + user + '@' + domain;
-      link.textContent = 'Contact';
-    });
-  </script>
-
+<section class="band alt" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="about-title">Built by Subodh Shetty</h2>
+      <p>I lead a data engineering team that builds streaming pipelines on Apache Flink and Kafka. I make these tools in my spare time and write about data engineering on <a href="https://medium.com/@subodh.shetty87">Medium</a>.</p>
+      <a class="btn ghost" href="/about/">About me</a>
+    </div>
+    <div class="panel">
+      <h3>Like what you use?</h3>
+      <p class="muted">Every extension here is free. If one saves you time, you can buy me a coffee.</p>
+      <a class="btn" href="https://buymeacoffee.com/subodhshet0">Buy me a coffee</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="small" style="margin:0">© 2026 Subodh Shetty · <a href="mailto:hello@speedystack.dev">hello@speedystack.dev</a></p>
+    <nav aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://medium.com/@subodh.shetty87" rel="me">Medium</a>
+      <a href="https://buymeacoffee.com/subodhshet0">Buy me a coffee</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
