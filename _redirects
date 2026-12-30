@@ -1,0 +1,5 @@
+# Old extension pages moved under /extensions/ in the 2026 redesign.
+/speeddialer /extensions/speed-dialer/ 301
+/speeddialer/* /extensions/speed-dialer/ 301
+/myipquickview /extensions/myip-quickview/ 301
+/myipquickview/* /extensions/myip-quickview/ 301

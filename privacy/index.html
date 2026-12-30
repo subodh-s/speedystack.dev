@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | SpeedyStack</title>
+<meta name="description" content="How Speed Dialer, MyIP QuickView, Dedup Tabs and WordSpark handle your information: no accounts, ads, analytics or tracking.">
+<link rel="canonical" href="https://speedystack.dev/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpeedyStack">
+<meta property="og:title" content="Privacy | SpeedyStack">
+<meta property="og:description" content="How Speed Dialer, MyIP QuickView, Dedup Tabs and WordSpark handle your information: no accounts, ads, analytics or tracking.">
+<meta property="og:url" content="https://speedystack.dev/privacy/">
+<meta property="og:image" content="https://speedystack.dev/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>SpeedyStack</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/extensions/">Extensions</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="band">
+  <div class="wrap prose">
+    <h1>Privacy</h1>
+    <p class="lede">None of my extensions has an account, ads, analytics or tracking, and none sells or shares your information.</p>
+    <p class="muted">Last updated Dec 30, 2026. Questions: <a href="mailto:hello@speedystack.dev">hello@speedystack.dev</a>.</p>
+    <ul class="toc">
+      <li><a href="#speed-dialer">Speed Dialer</a></li>
+      <li><a href="#myip-quickview">MyIP QuickView</a></li>
+      <li><a href="#dedup-tabs">Dedup Tabs</a></li>
+      <li><a href="#wordspark">WordSpark</a></li>
+      <li><a href="#website">This website</a></li>
+    </ul>
+
+    <h2 id="speed-dialer">Speed Dialer</h2>
+    <p>Speed Dialer keeps the sites you save (their title, address and folder) in Chrome's own extension storage. If you're signed in to Chrome with sync on, Chrome syncs your sites to your other computers through your Google account. Speed Dialer has no server of its own and can't see any of this.</p>
+    <p>To show a site's icon, Speed Dialer uses the icon the page provides or asks Google's favicon service for it, sending only the site's host name (for example <code>example.com</code>), never the full address. Icons are stored on your computer only.</p>
+    <p>Speed Dialer reads the page you're on only when you choose to add it, to get its title and address. You can export, delete or remove everything at any time, and removing the extension deletes its data.</p>
+
+    <h2 id="myip-quickview">MyIP QuickView</h2>
+    <p>MyIP QuickView shows your public IP address, your private IP address and your approximate location when you open it.</p>
+    <p>To do that, it asks public lookup services for your public IP and its location. Depending on which answers first, these are ipify (<code>api.ipify.org</code>), GeoJS (<code>get.geojs.io</code>), ipwho.is, ipapi.co and ip-api.com. Like any website you visit, they see your IP address, and their own privacy terms apply. MyIP QuickView sends them nothing else.</p>
+    <p>Your private IP address is found on your computer and is not sent anywhere. The extension keeps no history of lookups.</p>
+
+    <h2 id="dedup-tabs">Dedup Tabs</h2>
+    <p>Dedup Tabs reads the addresses of your open tabs so it can tell when a new tab repeats one you already have. This happens entirely inside your browser, and Dedup Tabs sends nothing anywhere. While the browser is open it keeps short-lived notes about recently opened tabs, for Undo and redirect checks, which Chrome clears when the browser closes. It also counts how many tabs it closed today. It keeps no history of the pages you visit.</p>
+    <p>Your settings, such as the sites where duplicates are allowed, are kept in Chrome's storage and synced by Chrome if you have sync on. Dedup Tabs asks for access to web pages only if you turn on the on-page notice, and uses it only to show that notice.</p>
+
+    <h2 id="wordspark">WordSpark – Vocabulary Builder</h2>
+    <p>Everything WordSpark keeps stays in your own Chrome on your own computer:</p>
+    <ul>
+      <li>Your place in the daily word list, words you asked to see again later and the last 20 words you saw.</li>
+      <li>Your streak, words learned, badges and quiz results.</li>
+      <li>Your settings, and whether you've seen the first-time tour.</li>
+      <li>Words you save with Add to WordSpark: the word, its meaning, the sentence it was in, the website's name (never the full page address) and the date.</li>
+    </ul>
+    <p>WordSpark reads a page only when you select text, right-click and choose Add to WordSpark. It then reads the selected text, the sentence around it and the website's name.</p>
+    <p>To find a meaning, WordSpark first checks its built-in word list, then Chrome's built-in AI if your Chrome has it on your computer. Only if neither finds one does it send the single word or phrase you selected to the Free Dictionary API (<code>api.dictionaryapi.dev</code>), without cookies, the page address or the sentence. That service's own privacy terms apply.</p>
+    <p>The speaker button uses Chrome's built-in speech. Depending on your system, Chrome may use an online voice. Removing the extension deletes everything it kept.</p>
+
+    <h2 id="website">This website</h2>
+    <p>speedystack.dev sets no cookies and loads no analytics, advertising or third-party scripts. It is hosted by Cloudflare, which handles the usual request details needed to deliver pages.</p>
+
+    <h2>Children</h2>
+    <p>None of these extensions collects personal information from anyone, children included.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted here with a new date.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="small" style="margin:0">© 2026 Subodh Shetty · <a href="mailto:hello@speedystack.dev">hello@speedystack.dev</a></p>
+    <nav aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://medium.com/@subodh.shetty87" rel="me">Medium</a>
+      <a href="https://buymeacoffee.com/subodhshet0">Buy me a coffee</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
