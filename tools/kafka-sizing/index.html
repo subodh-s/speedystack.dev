@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafka Sizing Calculator: Partitions, Disk, Network and Brokers | SpeedyStack</title>
+<meta name="description" content="Free Kafka sizing calculator. Enter your write rate and retention to get partition count, disk, network and broker count, with the working shown. Runs entirely in your browser.">
+<link rel="canonical" href="https://speedystack.dev/tools/kafka-sizing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpeedyStack">
+<meta property="og:title" content="Kafka Sizing Calculator | SpeedyStack">
+<meta property="og:description" content="Partitions, disk, network and brokers for a Kafka topic or cluster, worked out in your browser.">
+<meta property="og:url" content="https://speedystack.dev/tools/kafka-sizing/">
+<meta property="og:image" content="https://speedystack.dev/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/tools/kafka-sizing/style.css">
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many partitions do I need for a Kafka topic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide your peak write rate by the throughput one partition can handle, for producers and for consumers, and take the larger number. Add headroom for growth. Per-partition throughput depends on your hardware, message size and settings, so measure it on your own cluster."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does replication increase Kafka network traffic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every message written to a leader is copied to each follower. With a replication factor of 3, brokers receive the producer traffic plus two replica copies, so inbound traffic is three times the write rate. The leaders also send those copies out, on top of what consumer groups read."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much disk does a Kafka cluster need?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Average write rate times retention time times replication factor, divided by the compression ratio, plus headroom so brokers never run full."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I have more consumers than partitions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can, but in one consumer group each partition is read by only one consumer, so any consumers beyond the partition count sit idle."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>SpeedyStack</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/extensions/">Extensions</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="band calc-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/tools/">Tools</a> / Kafka sizing calculator</p>
+    <h1>Kafka sizing calculator</h1>
+    <p class="lede">Enter your traffic and retention to get partitions, disk, network and brokers for a Kafka topic or cluster.</p>
+    <p class="local-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg>Runs in your browser. Nothing you type leaves your machine.</p>
+  </div>
+</section>
+
+<section class="band alt calc-band" aria-label="Calculator">
+  <div class="wrap calc">
+      <form id="inputs" class="panel inputs" novalidate autocomplete="off">
+        <h2>Your setup</h2>
+
+        <fieldset class="field">
+          <legend>Write rate given as</legend>
+          <div class="toggle">
+            <label><input type="radio" name="mode" value="mb" data-key="mode"> MB/s</label>
+            <label><input type="radio" name="mode" value="msg" data-key="mode"> Messages/s</label>
+          </div>
+        </fieldset>
+
+        <div class="mode-mb">
+          <div class="field">
+            <label for="peak">Peak write rate <span class="unit">MB/s</span></label>
+            <input id="peak" data-key="peak" type="number" inputmode="decimal" min="0" step="any">
+            <p class="error" data-error="peak"></p>
+          </div>
+          <div class="field">
+            <label for="avg">Average write rate <span class="unit">MB/s</span></label>
+            <input id="avg" data-key="avg" type="number" inputmode="decimal" min="0" step="any" placeholder="Same as peak">
+            <p class="hint">Used for disk. Leave empty to use the peak.</p>
+            <p class="error" data-error="avg"></p>
+          </div>
+        </div>
+
+        <div class="mode-msg">
+          <div class="field">
+            <label for="msgs">Peak messages per second</label>
+            <input id="msgs" data-key="msgs" type="number" inputmode="decimal" min="0" step="any">
+            <p class="error" data-error="msgs"></p>
+          </div>
+          <div class="field">
+            <label for="avgMsgs">Average messages per second</label>
+            <input id="avgMsgs" data-key="avgMsgs" type="number" inputmode="decimal" min="0" step="any" placeholder="Same as peak">
+            <p class="hint">Used for disk. Leave empty to use the peak.</p>
+            <p class="error" data-error="avgMsgs"></p>
+          </div>
+          <div class="field">
+            <label for="size">Average message size <span class="unit">KB</span></label>
+            <input id="size" data-key="size" type="number" inputmode="decimal" min="0" step="any">
+            <p class="error" data-error="size"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ret">Retention</label>
+          <div class="row">
+            <input id="ret" data-key="ret" type="number" inputmode="decimal" min="0" step="any">
+            <select id="retUnit" data-key="retUnit" aria-label="Retention unit">
+              <option value="h">hours</option>
+              <option value="d">days</option>
+            </select>
+          </div>
+          <p class="error" data-error="ret"></p>
+        </div>
+
+        <div class="field-pair">
+          <div class="field">
+            <label for="rf">Replication factor</label>
+            <input id="rf" data-key="rf" type="number" inputmode="numeric" min="1" step="1">
+            <p class="error" data-error="rf"></p>
+          </div>
+          <div class="field">
+            <label for="groups">Consumer groups</label>
+            <input id="groups" data-key="groups" type="number" inputmode="numeric" min="0" step="1">
+            <p class="error" data-error="groups"></p>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Throughput per partition <span class="unit">MB/s</span></legend>
+          <div class="field-pair">
+            <div>
+              <label for="pp" class="sub">Producer</label>
+              <input id="pp" data-key="pp" type="number" inputmode="decimal" min="0" step="any">
+              <p class="error" data-error="pp"></p>
+            </div>
+            <div>
+              <label for="cp" class="sub">Consumer</label>
+              <input id="cp" data-key="cp" type="number" inputmode="decimal" min="0" step="any">
+              <p class="error" data-error="cp"></p>
+            </div>
+          </div>
+          <p class="hint">Starting values only. These depend on your hardware, message size and client settings, so measure them on your own cluster.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="comp">Compression ratio</label>
+          <div class="row">
+            <input id="comp" data-key="comp" type="number" inputmode="decimal" min="0" step="any">
+            <select id="compPreset" aria-label="Compression preset">
+              <option value="none">None (1x)</option>
+              <option value="snappy">snappy (about 2x)</option>
+              <option value="lz4">lz4 (about 2x)</option>
+              <option value="zstd">zstd (about 3x)</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <p class="hint">Presets are rough. Real ratios depend on your data.</p>
+          <p class="error" data-error="comp"></p>
+        </div>
+
+        <div class="field">
+          <label for="head">Headroom <span class="unit">%</span></label>
+          <input id="head" data-key="head" type="number" inputmode="decimal" min="0" step="any">
+          <p class="error" data-error="head"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Each broker can hold</legend>
+          <div class="field-pair">
+            <div>
+              <label for="disk" class="sub">Disk <span class="unit">GB</span></label>
+              <input id="disk" data-key="disk" type="number" inputmode="decimal" min="0" step="any">
+              <p class="error" data-error="disk"></p>
+            </div>
+            <div>
+              <label for="net" class="sub">Network <span class="unit">MB/s</span></label>
+              <input id="net" data-key="net" type="number" inputmode="decimal" min="0" step="any">
+              <p class="error" data-error="net"></p>
+            </div>
+          </div>
+          <p class="hint">1 Gbit/s is about 125 MB/s, and 10 Gbit/s is about 1,250 MB/s.</p>
+        </fieldset>
+
+        <button type="button" id="reset" class="btn ghost">Reset to defaults</button>
+      </form>
+
+      <section class="panel results" aria-live="polite">
+        <h2>Results</h2>
+        <p id="results-error" class="results-error" hidden>Fix the highlighted inputs to see results.</p>
+        <div id="results-body">
+          <dl class="stats">
+            <div class="stat stat-main"><dt>Partitions</dt><dd id="out-partitions">–</dd></div>
+            <div class="stat stat-main"><dt>Brokers</dt><dd id="out-brokers">–</dd></div>
+            <div class="stat"><dt>Total disk</dt><dd id="out-disk">–</dd></div>
+            <div class="stat"><dt>Disk per broker</dt><dd id="out-disk-broker">–</dd></div>
+            <div class="stat"><dt>Network in</dt><dd id="out-net-in">–</dd></div>
+            <div class="stat"><dt>Network out</dt><dd id="out-net-out">–</dd></div>
+            <div class="stat stat-wide"><dt>Useful consumers per group</dt><dd id="out-consumers">–</dd></div>
+          </dl>
+          <p id="out-broker-reason" class="note"></p>
+          <p id="out-warning" class="warning" hidden></p>
+          <div class="actions" id="copy-actions">
+            <button type="button" class="btn" data-copy="link">Copy share link</button>
+            <button type="button" class="btn ghost" data-copy="summary">Copy summary</button>
+            <button type="button" class="btn ghost" data-copy="command">Copy kafka-topics command</button>
+          </div>
+          <p id="copy-status" class="copy-status" role="status"></p>
+          <pre id="out-command" class="command"></pre>
+        </div>
+      </section>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="working-title">
+  <div class="wrap calc-content">
+    <h2 id="working-title">How this is worked out</h2>
+    <div id="working" class="working"></div>
+
+    <h2 id="faq-title">Questions</h2>
+    <details>
+      <summary>How many partitions do I need for a Kafka topic?</summary>
+      <p>Divide your peak write rate by the throughput one partition can handle, for producers and for consumers, and take the larger number. Add headroom for growth. Per-partition throughput depends on your hardware, message size and settings, so measure it on your own cluster. You can add partitions later, but doing so changes which partition a key lands on, so it pays to start with enough.</p>
+    </details>
+    <details>
+      <summary>Why does replication increase network traffic?</summary>
+      <p>Every message written to a leader is copied to each follower. With a replication factor of 3, brokers receive the producer traffic plus two replica copies, so inbound traffic is three times the write rate. The leaders also send those copies out, on top of what each consumer group reads.</p>
+    </details>
+    <details>
+      <summary>How much disk does a Kafka cluster need?</summary>
+      <p>Average write rate times retention time times replication factor, divided by the compression ratio, plus headroom so brokers never run full. Use the average rather than the peak, since retention keeps a whole period of data and short peaks even out.</p>
+    </details>
+    <details>
+      <summary>Can I have more consumers than partitions?</summary>
+      <p>You can, but in one consumer group each partition is read by only one consumer, so any consumers beyond the partition count sit idle.</p>
+    </details>
+    <details>
+      <summary>Does compression reduce network traffic too?</summary>
+      <p>Usually yes, when producers compress. This calculator only applies compression to disk, so its network figures are on the safe side.</p>
+    </details>
+    <!-- Link to the companion Medium article goes here once it is published. -->
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="small" style="margin:0">© 2026 Subodh Shetty · <a href="mailto:hello@speedystack.dev">hello@speedystack.dev</a></p>
+    <nav aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
+      <a href="https://medium.com/@subodh.shetty87" rel="me">Medium</a>
+      <a href="https://buymeacoffee.com/subodhshet0">Buy me a coffee</a>
+    </nav>
+  </div>
+</footer>
+<noscript><p class="noscript">This calculator needs JavaScript, which runs only in your browser.</p></noscript>
+<script type="module" src="/tools/kafka-sizing/app.js"></script>
+</body>
+</html>
