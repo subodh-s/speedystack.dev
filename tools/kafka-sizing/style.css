@@ -1,0 +1,107 @@
+/* Kafka sizing calculator. Builds on /assets/css/site.css (Workbench look):
+   colours, fonts, buttons, header and footer come from there. */
+
+:root {
+  --error: #b91c1c;
+  --warn-bg: #fff4e5;
+  --warn-ink: #7c2d12;
+  --code-bg: #f6f4f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --error: #fca5a5;
+    --warn-bg: #2d1f12;
+    --warn-ink: #fed7aa;
+    --code-bg: #0c0e12;
+  }
+}
+
+/* Page head */
+.calc-head { padding-bottom: clamp(28px, 4vw, 40px); }
+.calc-head .lede { max-width: 56ch; }
+.local-note { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 14px 4px 10px; }
+.local-note svg { width: 16px; height: 16px; fill: var(--accent); flex: none; }
+
+/* Layout */
+.calc-band { padding-top: clamp(28px, 4vw, 48px); }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.calc .panel h2 { font-size: 22px; margin-bottom: 18px; }
+.results { position: sticky; top: 88px; }
+@media (max-width: 900px) {
+  .calc { grid-template-columns: minmax(0, 1fr); }
+  .results { position: static; }
+}
+
+/* Fields */
+.field { margin: 0 0 18px; border: 0; padding: 0; min-width: 0; }
+fieldset.field legend { padding: 0; }
+.field label, .field legend { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.field label.sub { font-weight: 500; font-size: 14px; color: var(--muted); }
+.unit { font-weight: 400; color: var(--muted); font-size: 14px; }
+.field-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1 1 auto; min-width: 0; }
+.row select { width: auto; flex: none; }
+
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+.toggle label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 500; font-size: 15px; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+.toggle input { accent-color: var(--accent); margin: 0; }
+.toggle label:has(input:checked) { background: var(--panel); color: var(--accent); }
+
+input[type="number"], select {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+input[type="number"]:hover, select:hover { border-color: var(--muted); }
+input[type="number"]:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); border-radius: 10px; }
+input[aria-invalid="true"] { border-color: var(--error); }
+.hint { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.error { margin: 4px 0 0; font-size: 13px; color: var(--error); }
+.error:empty { display: none; }
+
+.mode-msg { display: none; }
+.is-msg .mode-msg { display: block; }
+.is-msg .mode-mb { display: none; }
+
+button.btn { font: inherit; font-weight: 600; cursor: pointer; }
+.calc .btn { min-height: 40px; padding: 0 14px; font-size: 15px; }
+
+/* Results */
+.stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 0 0 16px; }
+.stat { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0; }
+.stat dt { font-size: 14px; color: var(--muted); }
+.stat dd { margin: 2px 0 0; font: 700 22px/1.2 "Schibsted Grotesk", Inter, system-ui, sans-serif; overflow-wrap: anywhere; }
+.stat-main { background: var(--panel); border-color: transparent; }
+.stat-main dd { font-size: 40px; color: var(--accent); }
+.stat-wide { grid-column: 1 / -1; }
+.is-stale { opacity: 0.4; }
+.results-error { color: var(--error); font-weight: 600; margin: 0 0 16px; }
+.note { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.warning { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin: 0 0 12px; }
+.results .actions { gap: 8px; }
+.copy-status { min-height: 1.5em; font-size: 14px; color: var(--muted); margin: 8px 0; }
+.command, .working code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.command { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0; overflow-x: auto; white-space: pre; }
+
+/* Working and questions */
+.calc-content > * { max-width: 76ch; }
+.calc-content h2 { margin-top: 0; }
+.calc-content h2 + .working, .calc-content h2 + details { margin-top: 4px; }
+.working { margin-bottom: 48px; }
+.working dl { margin: 0 0 12px; border-top: 1px solid var(--line); }
+.working dl > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.working dt { font-weight: 600; }
+.working dd { margin: 2px 0 0; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.working dd strong { color: var(--ink); }
+details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { font-weight: 600; cursor: pointer; list-style-position: outside; }
+summary:hover { color: var(--accent); }
+details p { margin: 8px 0 0; color: var(--muted); }
+.noscript { text-align: center; color: var(--error); padding: 0 20px; }
